@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Two Years Across the Miles | 14 December 2024</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Floating Petals / Particles Canvas -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Opening Envelope / Curtain Screen -->
+  <div id="opening-screen" class="opening-screen" role="dialog" aria-modal="true" aria-label="Anniversary Welcome">
+    <div class="opening-content">
+      <p class="opening-date">14 . 12 . 2024 — 14 . 12 . 2026</p>
+      <h1 class="opening-title">Two Years Across the Miles</h1>
+      <p class="opening-subtitle">Distance never stood a chance against what we built.</p>
+      <button id="enter-btn" class="btn-primary" type="button">
+        <span>Open Our Story</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"></path>
+          <path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </button>
+      <p class="opening-hint">Includes soft background music</p>
+    </div>
+  </div>
+
+  <!-- Floating Background Music Player -->
+  <div class="music-player" id="music-player" aria-label="Background Music Controls">
+    <button id="music-toggle" class="music-btn" type="button" aria-label="Play or pause background music" aria-pressed="false">
+      <span class="music-bars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <span id="music-label" class="music-label">Play Song</span>
+    </button>
+    <!-- Replace 'assets/music/our-anniversary-song.mp3' with your audio file -->
+    <audio id="bg-music" loop preload="auto">
+      <source src="assets/music/our-anniversary-song.mp3" type="audio/mpeg" />
+      <source src="assets/music/our-anniversary-song.ogg" type="audio/ogg" />
+    </audio>
+  </div>
+
+  <!-- Minimal Sticky Navigation -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-container" aria-label="Primary Navigation">
+      <a href="#hero" class="nav-brand">14 Dec ’24</a>
+      <ul class="nav-links">
+        <li><a href="#counter">Our Time</a></li>
+        <li><a href="#timeline">Journey</a></li>
+        <li><a href="#gallery">Memories</a></li>
+        <li><a href="#letter">Letter</a></li>
+        <li><a href="#surprise">Surprise</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-inner reveal">
+        <span class="eyebrow">Happy 2nd Anniversary</span>
+        <h2 class="hero-heading">730 Days of Loving You<br /><em>From Afar</em></h2>
+        <p class="hero-description">
+          Since the moment you said yes on <strong>14 December 2024</strong>, every late-night call,
+          every shared screen, and every countdown has proven that home isn’t a place on a map—it’s you.
+        </p>
+        <div class="distance-bridge" aria-label="Two hearts connected across distance">
+          <div class="city-node">
+            <span class="dot"></span>
+            <span class="city-name">My Window</span>
+          </div>
+          <div class="flight-arc">
+            <svg viewBox="0 0 220 50" fill="none" aria-hidden="true">
+              <path d="M5 42 Q 110 -15 215 42" stroke="url(#arcGrad)" stroke-width="1.5" stroke-dasharray="4 4" />
+              <defs>
+                <linearGradient id="arcGrad" x1="0" y1="0" x2="220" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#c98a7c" />
+                  <stop offset="50%" stop-color="#e5b8ad" />
+                  <stop offset="100%" stop-color="#c98a7c" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="heart-pin" aria-hidden="true">♥</span>
+          </div>
+          <div class="city-node">
+            <span class="dot"></span>
+            <span class="city-name">Your Heart</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Time-Together Counter -->
+    <section id="counter" class="section counter-section">
+      <div class="container reveal">
+        <div class="section-header">
+          <span class="eyebrow">Since 14 December 2024</span>
+          <h2 class="section-title">Every Second Counted</h2>
+        </div>
+        <div class="counter-grid" id="live-counter" aria-live="polite">
+          <div class="counter-card">
+            <span class="counter-number" id="count-days">730</span>
+            <span class="counter-label">Days</span>
+          </div>
+          <div class="counter-card">
+            <span class="counter-number" id="count-hours">00</span>
+            <span class="counter-label">Hours</span>
+          </div>
+          <div class="counter-card">
+            <span class="counter-number" id="count-minutes">00</span>
+            <span class="counter-label">Minutes</span>
+          </div>
+          <div class="counter-card">
+            <span class="counter-number" id="count-seconds">00</span>
+            <span class="counter-label">Seconds</span>
+          </div>
+        </div>
+        <p class="counter-caption">And still, every moment feels like just the beginning.</p>
+      </div>
+    </section>
+
+    <!-- Milestones Timeline -->
+    <section id="timeline" class="section timeline-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Chapter by Chapter</span>
+          <h2 class="section-title">Our Two-Year Timeline</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-marker"></div>
+            <div class="timeline-card">
+              <span class="timeline-date">14 December 2024</span>
+              <h3>The Day Everything Changed</h3>
+              <p>
+                A single question, a heartbeat racing across the miles, and the sweetest "yes" that turned two separate worlds into one shared story.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-marker"></div>
+            <div class="timeline-card">
+              <span class="timeline-date">Early 2025</span>
+              <h3>Midnight Calls &amp; Goodnight Texts</h3>
+              <p>
+                Falling asleep on call just to hear each other breathe, turning time zones and screens into our favorite place to be.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-marker"></div>
+            <div class="timeline-card">
+              <span class="timeline-date">14 December 2025</span>
+              <h3>One Whole Year of Us</h3>
+              <p>
+                365 days of patience, laughter, virtual movie nights, and proving that real love doesn’t need proximity to grow deeper.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-marker"></div>
+            <div class="timeline-card">
+              <span class="timeline-date">14 December 2026</span>
+              <h3>Two Years Strong—And Forever Ahead</h3>
+              <p>
+                Two years since that December day. Every mile between us has only made the day we finally close the distance worth everything.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Memories Gallery (Photos & Videos) -->
+    <section id="gallery" class="section gallery-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Captured Moments</span>
+          <h2 class="section-title">Our Memories Gallery</h2>
+          <p class="section-subtitle">Snapshots, late-night screenshots, and little clips I keep close.</p>
+        </div>
+
+        <div class="gallery-filters reveal" role="tablist" aria-label="Filter memories">
+          <button class="filter-btn active" data-filter="all" type="button">All Memories</button>
+          <button class="filter-btn" data-filter="photo" type="button">Photos</button>
+          <button class="filter-btn" data-filter="video" type="button">Videos</button>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <!-- Photo Item 1 -->
+          <figure class="memory-card reveal" data-type="photo" data-src="assets/photos/memory-01-proposal-day.jpg" data-caption="14 Dec 2024 — Where our forever started.">
+            <div class="media-wrapper">
+              <img src="assets/photos/memory-01-proposal-day.jpg" alt="Memory placeholder 1: Proposal day screenshot or photo" loading="lazy" onerror="this.parentElement.classList.add('placeholder-active')" />
+              <div class="placeholder-fallback">
+                <span>Photo 01</span>
+                <small>assets/photos/memory-01-proposal-day.jpg</small>
+              </div>
+            </div>
+            <figcaption>
+              <span class="memory-tag">Photo</span>
+              <p>14 Dec 2024 — Where our forever started.</p>
+            </figcaption>
+          </figure>
+
+          <!-- Video Item 1 -->
+          <figure class="memory-card reveal" data-type="video" data-src="assets/videos/memory-video-01-late-night-call.mp4" data-caption="Our favorite late-night screen recording.">
+            <div class="media-wrapper">
+              <video src="assets/videos/memory-video-01-late-night-call.mp4" muted loop playsinline preload="metadata" onerror="this.parentElement.classList.add('placeholder-active')"></video>
+              <span class="video-badge" aria-hidden="true">▶ Video</span>
+              <div class="placeholder-fallback">
+                <span>Video 01</span>
+                <small>assets/videos/memory-video-01-late-night-call.mp4</small>
+              </div>
+            </div>
+            <figcaption>
+              <span class="memory-tag">Video</span>
+              <p>Our favorite late-night screen recording.</p>
+            </figcaption>
+          </figure>
+
+          <!-- Photo Item 2 -->
+          <figure class="memory-card reveal" data-type="photo" data-src="assets/photos/memory-02-first-anniversary.jpg" data-caption="Celebrating 1 year together across the screen.">
+            <div class="media-wrapper">
+              <img src="assets/photos/memory-02-first-anniversary.jpg" alt="Memory placeholder 2: First anniversary celebration" loading="lazy" onerror="this.parentElement.classList.add('placeholder-active')" />
+              <div class="placeholder-fallback">
+                <span>Photo 02</span>
+                <small>assets/photos/memory-02-first-anniversary.jpg</small>
+              </div>
+            </div>
+            <figcaption>
+              <span class="memory-tag">Photo</span>
+              <p>Celebrating 1 year together across the screen.</p>
+            </figcaption>
+          </figure>
+
+          <!-- Photo Item 3 -->
+          <figure class="memory-card reveal" data-type="photo" data-src="assets/photos/memory-03-favorite-smile.jpg" data-caption="The smile that gets me through every hard day.">
+            <div class="media-wrapper">
+              <img src="assets/photos/memory-03-favorite-smile.jpg" alt="Memory placeholder 3: Favorite candid smile" loading="lazy" onerror="this.parentElement.classList.add('placeholder-active')" />
+              <div class="placeholder-fallback">
+                <span>Photo 03</span>
+                <small>assets/photos/memory-03-favorite-smile.jpg</small>
+              </div>
+            </div>
+            <figcaption>
+              <span class="memory-tag">Photo</span>
+              <p>The smile that gets me through every hard day.</p>
+            </figcaption>
+          </figure>
+
+          <!-- Video Item 2 -->
+          <figure class="memory-card reveal" data-type="video" data-src="assets/videos/memory-video-02-special-moment.mp4" data-caption="A little clip I replay whenever I miss you.">
+            <div class="media-wrapper">
+              <video src="assets/videos/memory-video-02-special-moment.mp4" muted loop playsinline preload="metadata" onerror="this.parentElement.classList.add('placeholder-active')"></video>
+              <span class="video-badge" aria-hidden="true">▶ Video</span>
+              <div class="placeholder-fallback">
+                <span>Video 02</span>
+                <small>assets/videos/memory-video-02-special-moment.mp4</small>
+              </div>
+            </div>
+            <figcaption>
+              <span class="memory-tag">Video</span>
+              <p>A little clip I replay whenever I miss you.</p>
+            </figcaption>
+          </figure>
+
+          <!-- Photo Item 4 -->
+          <figure class="memory-card reveal" data-type="photo" data-src="assets/photos/memory-04-two-years.jpg" data-caption="Two years down, a lifetime left to hold your hand.">
+            <div class="media-wrapper">
+              <img src="assets/photos/memory-04-two-years.jpg" alt="Memory placeholder 4: Second anniversary milestone" loading="lazy" onerror="this.parentElement.classList.add('placeholder-active')" />
+              <div class="placeholder-fallback">
+                <span>Photo 04</span>
+                <small>assets/photos/memory-04-two-years.jpg</small>
+              </div>
+            </div>
+            <figcaption>
+              <span class="memory-tag">Photo</span>
+              <p>Two years down, a lifetime left to hold your hand.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Love Letter Section -->
+    <section id="letter" class="section letter-section">
+      <div class="container reveal">
+        <div class="letter-paper">
+          <div class="letter-header">
+            <span class="eyebrow">Written From My Heart</span>
+            <h2>A Letter for Our 2nd Anniversary</h2>
+            <p class="letter-date">14 December 2026</p>
+          </div>
+          <div class="letter-body">
+            <p>My Love,</p>
+            <p>
+              Two years ago today, on <strong>14 December 2024</strong>, you gave me the greatest gift of my life.
+              Back then, we knew the road ahead wouldn’t always be easy—we knew there would be miles between us,
+              screens where we wished there were arms, and nights where saying goodbye before hanging up felt almost impossible.
+            </p>
+            <p>
+              Yet here we are, 730 days later, and my heart is fuller than it has ever been. Loving you from a distance
+              has taught me what real devotion looks like. It’s in the way you show up even on your busiest days,
+              the comfort of your voice when the world feels loud, and the quiet certainty that no matter how far apart
+              we stand today, we are walking toward the exact same tomorrow.
+            </p>
+            <p>
+              Thank you for choosing me every single day for the past two years. Thank you for your patience, your warmth,
+              and your unwavering heart. One day soon, there won’t be a countdown or a screen between us—just you, me,
+              and all the time in the world.
+            </p>
+            <p class="letter-signoff">
+              Happy 2nd Anniversary, my love.<br />
+              <span>Forever yours.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Final Surprise Reveal Section -->
+    <section id="surprise" class="section surprise-section">
+      <div class="container reveal">
+        <div class="surprise-box" id="surprise-box">
+          <span class="eyebrow">One Last Thing</span>
+          <h2 class="section-title">A Little Surprise Waiting For You</h2>
+          <p class="surprise-intro" id="surprise-intro">
+            I saved something special at the end of our two-year journey. Tap below whenever you're ready.
+          </p>
+
+          <button id="reveal-surprise-btn" class="btn-primary" type="button">
+            <span>Unlock Your Anniversary Surprise</span>
+          </button>
+
+          <div id="surprise-reveal-card" class="surprise-reveal-card" hidden>
+            <div class="voucher-border">
+              <span class="voucher-tag">Official Promise • Valid Forever</span>
+              <h3>Our First Real-Life Date &amp; Stargazing Night</h3>
+              <p>
+                When the miles finally become zero, this voucher is redeemable for an entire day planned around you:
+                your favorite meal, a long walk with no rush, a handwritten letter in person, and holding your hand
+                for every second we missed.
+              </p>
+              <div class="voucher-meta">
+                <span>Issued: 14 Dec 2026</span>
+                <span>•</span>
+                <span>Distance Status: Temporary</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Crafted with all my love for our 2nd Anniversary • 14 December 2024 – Forever</p>
+  </footer>
+
+  <!-- Lightbox Modal for Photos & Videos -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Memory Viewer" hidden>
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close viewer">&times;</button>
+    <div class="lightbox-content">
+      <div id="lightbox-media-container"></div>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
